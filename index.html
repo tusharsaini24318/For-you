@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day 🌹</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  padding:20px;
+  max-width:700px;
+}
+
+.page.active{
+  display:block;
+}
+
+/* BUTTON */
+button{
+  padding:14px 28px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.next-btn{
+  background:#ff4d6d;
+  color:white;
+  margin-top:25px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.next-btn:hover{
+  transform:scale(1.05);
+}
+
+/* GAME BUTTONS */
+.yes{
+  background:#4CAF50;
+  color:white;
+  margin:15px;
+}
+
+.no{
+  background:#ff6b6b;
+  color:white;
+  margin:15px;
+}
+
+/* HEART ANIMATION */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0); opacity:1;}
+  100%{transform:translateY(-100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+  <!-- APNA GAANA LINK YA FILE YAHA DAAL -->
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🌹 PAGE 1 INTRO -->
+<div class="page active" id="page1">
+  <h1>Happy Rose Day 🌹</h1><br>
+  <p>
+    Aaj ka din thoda special hai…  
+    isliye nahi kyunki Rose Day hai,  
+    balki isliye kyunki tum ho.  
+
+    Ye rose sirf ek flower nahi,  
+    ek choti si feeling hai  
+    jo main words me kabhi theek se keh nahi paata.  
+
+    Tumhari smile, tumhari baatein,  
+    aur tumhara hona  
+    sab kuch thoda zyada hi pyara bana deta hai.  
+
+    Ye page sirf ek surprise nahi,  
+    ek choti si koshish hai  
+    tumhe batane ki  
+    ki tum meri life me kitni important ho 🌸
+  </p>
+
+  <button class="next-btn" onclick="goToGame()">Next 👉</button>
+</div>
+
+<!-- 💖 PAGE 2 GAME -->
+<div class="page" id="page2">
+  <h2>Ek honest sawaal hai 👉👈</h2><br>
+  <h1>Do you like me? 💖</h1><br>
+
+  <button class="yes" id="yesBtn" onclick="yesClicked()">YES</button>
+  <button class="no" id="noBtn" onclick="noClicked()">NO</button>
+
+  <p id="warning" style="margin-top:20px;color:#333;"></p>
+</div>
+
+<!-- 🎉 PAGE 3 FINAL -->
+<div class="page" id="page3">
+  <h1>YAYYYYY 😭💖</h1><br>
+  <p style="font-size:16px;line-height:1.6;">
+    Sach bolu toh mujhe is moment ka thoda sa darr bhi tha,  
+    par zyada excitement thi.  
+
+    Tumhara YES sirf ek word nahi hai,  
+    ye ek feeling hai jo direct dil tak jaati hai.  
+
+    Main perfect nahi hoon,  
+    mere flaws hain, meri kamiyan hain,  
+    par agar ek cheez real hai  
+    toh wo meri feelings hain tumhare liye.  
+
+    Tumhari presence meri normal si days ko  
+    thoda bright bana deti hai,  
+    bina kisi reason ke bhi.  
+
+    Main ye promise nahi karunga  
+    ki sab hamesha perfect hoga,  
+    par itna zaroor kahunga  
+    ki main hamesha honestly try karunga.  
+
+    Tumhare saath baat karna,  
+    tumhare saath hasna,  
+    aur kabhi kabhi bas chup rehna bhi  
+    mujhe kaafi lagta hai.  
+
+    Agar kabhi life thodi heavy lage,  
+    ya din kharab ho,  
+    toh bas yaad rakhna  
+    kahin ek banda hai  
+    jo tumhari ek smile ke liye  
+    bina bole bhi khush ho jaata hai 💗  
+
+    Thank you…  
+    sirf YES kehne ke liye nahi,  
+    balki is moment ka hissa banne ke liye.
+  </p>
+</div>
+
+<script>
+let noCount = 0;
+
+function goToGame(){
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+  document.getElementById("bgMusic").play();
+}
+
+function noClicked(){
+  noCount++;
+
+  let yesBtn = document.getElementById("yesBtn");
+  let noBtn = document.getElementById("noBtn");
+
+  yesBtn.style.transform = `scale(${1 + noCount*0.15})`;
+  noBtn.style.transform = `scale(${1 - noCount*0.05})`;
+
+  if(noCount >= 10){
+    document.getElementById("warning").innerText =
+    "Please say YES naaa 🥺💖";
+  }
+}
+
+function yesClicked(){
+  document.getElementById("page2").classList.remove("active");
+  document.getElementById("page3").classList.add("active");
+  hearts();
+}
+
+function hearts(){
+  setInterval(()=>{
+    let h = document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
